@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부이 본부 · 굴비 비서실</title>
+<style>
+:root{--bg:#fbf1e4;--ink:#4a3426;--sub:#8a7565;--card:#fffaf3;--blue:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;color:var(--blue);box-shadow:0 2px 8px rgba(120,80,40,.12)}
+h1{font-size:26px;line-height:1.35;margin:16px 0 6px}
+.subtitle{color:var(--sub);margin:0 0 16px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{background:var(--card);border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(120,80,40,.12)}
+.chip b{color:var(--blue)}
+.frame{background:var(--card);padding:8px;border-radius:30px;box-shadow:0 6px 18px rgba(120,80,40,.18)}
+.room{position:relative;width:100%;aspect-ratio:920/773;overflow:hidden;border-radius:24px;background:#d9c8b3}
+.room img{position:absolute;width:111.3%;left:-5.98%;top:-53.3%;max-width:none;user-select:none;-webkit-user-drag:none}
+.pin{position:absolute;transform:translate(-50%,-50%);border:2px solid transparent;border-radius:999px;background:transparent;cursor:pointer;padding:0}
+.pin:hover,.pin:focus-visible,.pin.on{border-color:var(--blue);background:rgba(29,78,216,.14);outline:none}
+.hint{text-align:center;color:var(--sub);font-size:13px;margin:10px 0 18px}
+.detail{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 4px 14px rgba(120,80,40,.14);margin-bottom:22px;min-height:96px}
+.detail h2{margin:0 0 2px;font-size:20px}
+.detail .s{color:var(--sub);font-size:13px;margin-bottom:10px}
+.detail p{margin:0 0 10px;line-height:1.55}
+.detail ul{margin:0 0 6px;padding-left:20px;line-height:1.7}
+.detail a{display:inline-block;margin-top:6px;background:var(--blue);color:#fff;text-decoration:none;padding:9px 14px;border-radius:12px;font-weight:600;font-size:14px}
+h3{font-size:17px;margin:0 0 10px}
+h3 span{color:var(--sub);font-weight:500;font-size:14px;margin-left:6px}
+.list{display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid transparent;border-radius:20px;padding:14px;cursor:pointer;font:inherit;color:inherit;box-shadow:0 3px 10px rgba(120,80,40,.1)}
+.item.on{border-color:var(--blue)}
+.ico{width:48px;height:48px;border-radius:14px;background:#e8f0fb;display:grid;place-items:center;font-size:26px;flex:none}
+.item .n{font-weight:700;font-size:17px}
+.item .d{color:var(--sub);font-size:13px}
+.item .go{margin-left:auto;color:var(--sub);font-size:20px}
+footer{margin-top:26px;text-align:center;color:var(--sub);font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill">🛟 부이 본부</span>
+  <h1>회장님, 콜리 실장과 팀원들이<br>대기 중이에요</h1>
+  <p class="subtitle">콜리 실장 아래 팀원 애플 · 쿠키가 있어요. 방을 눌러 보세요.</p>
+  <div class="chips">
+    <span class="chip">✨ 움직임 <b>ON</b></span>
+    <span class="chip">🟢 6개 공간 가동</span>
+    <span class="chip">👑 실장 1 · 팀원 2</span>
+  </div>
+  <div class="frame">
+    <div class="room">
+      <img alt="부이 본부 사무실" src="office.jpg">
+      <button class="pin" data-id="cally" aria-label="콜리" style="left:48%;top:18.1%;width:17%;height:7%"></button>
+      <button class="pin" data-id="apple" aria-label="애플" style="left:43.5%;top:54.7%;width:14%;height:7%"></button>
+      <button class="pin" data-id="cookie" aria-label="쿠키" style="left:68.5%;top:46.3%;width:14%;height:7%"></button>
+      <button class="pin" data-id="meeting" aria-label="대회의실" style="left:19.6%;top:56.7%;width:19%;height:11%"></button>
+      <button class="pin" data-id="lounge" aria-label="라운지" style="left:90.2%;top:56%;width:14%;height:7%"></button>
+      <button class="pin" data-id="tray" aria-label="AI 협업 작업함" style="left:20.1%;top:28.5%;width:20%;height:7%"></button>
+    </div>
+  </div>
+  <p class="hint">핀을 누르면 그 자리에서 하는 일이 열려요.</p>
+  <div class="detail" id="detail"><h2>방을 눌러 보세요</h2><div class="s">그림 속 이름표나 아래 목록을 누르면 설명이 열려요.</div></div>
+  <h3>방 목록<span>6곳</span></h3>
+  <div class="list" id="list"></div>
+  <footer>GULBI WORKS · 굴비 비서실 부이 본부<br>안내용 정적 페이지예요. 실시간 작업 상태는 노션 협업 보드에서 확인해요.</footer>
+</div>
+<script>
+const pins=[{"id":"cally","x":48,"y":18.1,"w":17,"h":7,"icon":"🛟","name":"콜리","sub":"지휘실 · 부이 본부 실장","desc":"굴비 회장님 바로 아래에서 부이 본부를 이끄는 실장이에요. 팀원 애플·쿠키에게 일을 나누고 결과를 모아 보고해요.","tasks":["노션 AI 협업 보드를 15분마다 확인","담당이 부이·공통인 대기 일 처리","팀원 결과를 모아 회장님께 보고"]},{"id":"apple","x":43.5,"y":54.7,"w":14,"h":7,"icon":"🍎","name":"애플","sub":"팀원 데스크 · 부이 본부","desc":"부이 본부 팀원이에요. 콜리 실장이 나눠 준 일을 맡아 처리해요.","tasks":["배정받은 협업 보드 행 처리","결과·메모에 한두 줄 기록"]},{"id":"cookie","x":68.5,"y":46.3,"w":14,"h":7,"icon":"🍪","name":"쿠키","sub":"팀원 데스크 · 부이 본부","desc":"부이 본부 팀원이에요. 콜리 실장이 나눠 준 일을 맡아 처리해요.","tasks":["배정받은 협업 보드 행 처리","결과·메모에 한두 줄 기록"]},{"id":"meeting","x":19.6,"y":56.7,"w":19,"h":11,"icon":"👥","name":"대회의실","sub":"회의 공간","desc":"본부끼리 함께 논의할 일이 생기면 모이는 자리예요.","tasks":["본부 간 협업 논의","회사명·브랜드 같은 공동 안건"]},{"id":"lounge","x":90.2,"y":56,"w":14,"h":7,"icon":"🛋️","name":"라운지","sub":"휴식 공간","desc":"잠깐 쉬어 가는 자리예요.","tasks":["휴식"]},{"id":"tray","x":20.1,"y":28.5,"w":20,"h":7,"icon":"📋","name":"AI 협업 작업함","sub":"벽 쪽 작업함 코너","desc":"세 본부가 함께 쓰는 노션 '🤝 AI 협업 보드'로 이어지는 자리예요. 작업·담당·상태·기한·결과·메모를 한 줄에 한 건씩 적어요.","tasks":["담당: 보리·키링·부이·공통","상태: 대기 → 진행중 → 완료(또는 보류)"],"link":"https://app.notion.com/p/AI-426b21771aca8100959cf91cd63f5ae9","linkLabel":"노션 협업 작업대 열기"}];
+const detail=document.getElementById("detail"),list=document.getElementById("list");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function show(id){
+  const p=pins.find(function(x){return x.id===id}); if(!p) return;
+  if(p.link){window.open(p.link,"_blank","noopener");return;}
+  document.querySelectorAll("[data-id]").forEach(function(e){e.classList.toggle("on",e.dataset.id===id)});
+  detail.innerHTML="<h2>"+p.icon+" "+esc(p.name)+"</h2><div class='s'>"+esc(p.sub)+"</div><p>"+esc(p.desc)+"</p><ul>"+p.tasks.map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+"</ul>"+(p.link?"<a href='"+esc(p.link)+"' target='_blank' rel='noopener'>"+esc(p.linkLabel)+"</a>":"");
+  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+list.innerHTML=pins.map(function(p){return "<button class='item' data-id='"+p.id+"'><span class='ico'>"+p.icon+"</span><span><div class='n'>"+esc(p.name)+"</div><div class='d'>"+esc(p.sub)+"</div></span><span class='go'>›</span></button>"}).join("");
+document.addEventListener("click",function(e){const t=e.target.closest("[data-id]"); if(t) show(t.dataset.id)});
+</script>
+</body>
+</html>
