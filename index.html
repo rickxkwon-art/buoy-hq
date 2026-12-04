@@ -80,7 +80,15 @@ a.btn.alt{background:var(--accent);color:var(--accent-ink)}
 .ribbon.memo{background:linear-gradient(100deg,#2b333c,#46535f 45%,#262e36);color:#eef0f2}
 .ribbon.memo .d{color:#ffe9a8}
 .calbar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.calbar .ttl{flex:1;text-align:center;font-weight:800;font-size:16px}
+.calbar .ttl{flex:1;min-width:0;text-align:center;font-weight:800;font-size:15.5px;white-space:nowrap}
+.calbtn.yb{font-size:12px;padding:13px 8px}
+.calbtn.tb{font-size:12.5px;padding:9px 14px;flex:none}
+.calsub{display:flex;align-items:center;gap:8px;margin:0 2px 9px;font-size:11.5px;line-height:1.5;color:var(--sub)}
+.calsub span{flex:1}
+.vnav{display:flex;gap:8px;margin-top:12px}
+.vnav .calbtn{flex:1;font-size:14px;padding:12px 8px}
+.vline{margin:0 0 6px;line-height:1.75;font-size:15.5px}
+.vline sup{font-size:10px;color:var(--accent);font-weight:800;margin-right:3px}
 .calbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:13px 16px;border-radius:12px;cursor:pointer}
 .calbtn[disabled]{opacity:.35;cursor:default}
 .cal{display:grid;grid-template-columns:26px repeat(7,1fr);gap:4px}
@@ -182,8 +190,8 @@ footer{margin-top:22px;text-align:center;color:var(--sub);font-size:11.5px;line-
     </section>
 
     <section class="pane" id="pane-cal">
-      <div class="calbar"><button class="calbtn" id="calPrevY" aria-label="이전 해">«</button><button class="calbtn" id="calPrev" aria-label="이전 달">◀</button><div class="ttl" id="calTitle">—</div><button class="calbtn" id="calNext" aria-label="다음 달">▶</button><button class="calbtn" id="calNextY" aria-label="다음 해">»</button><button class="calbtn" id="calToday">오늘</button></div>
-      <div class="wkline" id="calWeeks"></div>
+      <div class="calbar"><button class="calbtn yb" id="calPrevY" aria-label="이전 해">«</button><button class="calbtn" id="calPrev" aria-label="이전 달">◀</button><div class="ttl" id="calTitle">—</div><button class="calbtn" id="calNext" aria-label="다음 달">▶</button><button class="calbtn yb" id="calNextY" aria-label="다음 해">»</button></div>
+      <div class="calsub"><span id="calWeeks"></span><button class="calbtn tb" id="calToday">오늘</button></div>
       <div class="cal" id="calGrid"></div>
       <div class="calnote" id="calNote"></div>
       <p class="hint">« » 는 한 해씩, ◀ ▶ 는 한 달씩 넘겨요. 빨간 날은 공휴일·쉬는 날이에요. 설날·추석은 음력으로 계산해요. 날짜 아래 작은 글씨는 음력이고, 맨 왼쪽 숫자는 몇 주차인지예요.</p>
@@ -191,9 +199,10 @@ footer{margin-top:22px;text-align:center;color:var(--sub);font-size:11.5px;line-
 
     <section class="pane" id="pane-verse">
       <div class="card"><h3>📖 오늘의 말씀</h3>
-        <p class="verse" id="verseText"></p>
+        <div id="verseText"></div>
         <p class="vref" id="verseRef"></p>
-        <p style="font-size:11.5px;color:var(--sub);margin-top:12px">좋은 성경 구절을 매일 하나씩 올려 두어요. 자정이 지나면 다음 말씀으로 바뀝니다.</p></div>
+        <div class="vnav"><button class="calbtn" id="vPrev">◀ 이전 말씀</button><button class="calbtn" id="vToday">오늘</button><button class="calbtn" id="vNext">다음 말씀 ▶</button></div>
+        <p style="font-size:11.5px;color:var(--sub);margin-top:12px">문맥이 끝나는 곳까지 한 대목씩 보여 드려요. 날짜가 바뀌면 홈페이지를 고치지 않아도 저절로 다음 말씀으로 바뀝니다. (개역한글)</p></div>
     </section>
 
     <section class="pane" id="pane-hq">
@@ -205,6 +214,7 @@ footer{margin-top:22px;text-align:center;color:var(--sub);font-size:11.5px;line-
   </main>
   <footer>GULBI WORKS · 굴비 비서실 부이 본부<br>안내용 정적 페이지예요. 실시간 작업 상태는 노션 협업 보드에서 확인해요.</footer>
 </div>
+<script src="verses.js"></script>
 <script>
 var pins=[
 {id:"cally",icon:"🛟",name:"콜리",sub:"지휘실 · 부이 본부 실장",desc:"굴비 회장님 바로 아래에서 부이 본부를 이끄는 실장이에요. 팀원 애플·쿠키에게 일이 왔다고 알리고 결과를 모아 보고해요.",tasks:["노션 AI 협업 보드를 15분마다 확인","담당이 부이·공통인 대기 일 처리","애플·쿠키 앞 일은 협업친구들 방에 알리기"]},
@@ -312,7 +322,7 @@ function renderCal(){
   var first=new Date(calY,calM,1).getDay(), last=new Date(calY,calM+1,0).getDate(), notes=[], cells=[];
   for(var i=0;i<first;i++) cells.push("");
   for(var d=1;d<=last;d++){
-    var k=ymd(calY,calM,d), w=new Date(calY,calM,d).getDay(), hol=H[k], mm=(calM===11&&d===26)?"🕯️ 할머니 기일":(calM===4&&d===7)?"🎂 회장님 생일":"";
+    var k=ymd(calY,calM,d), w=new Date(calY,calM,d).getDay(), hol=H[k], mm=(calM===11&&d===26)?"🕯️ 할머니 기일":(calM===4&&d===7)?"🎂 회장님 생일":(calM===5&&d===21)?"🕯️ 아버지 기일":"";
     var cls="c"+(w===0?" su":w===6?" sa":"")+(hol?" hol":"")+(mm?" memo":"")+((calY===ty&&calM===tm&&d===td)?" today":"");
     var ll=lunarLabel(calY,calM,d);
     cells.push("<div class='"+cls+"'><span>"+d+"</span>"+(ll?"<span class='l'>음 "+ll+"</span>":"")+(hol?"<span class='m'>"+esc(hol)+"</span>":"")+(mm?"<span class='m'>"+esc(mm)+"</span>":"")+"</div>");
@@ -377,7 +387,22 @@ var VERSES=[
 ["이같이 너희 빛이 사람 앞에 비치게 하여 그들로 너희 착한 행실을 보고 하늘에 계신 너희 아버지께 영광을 돌리게 하라","마태복음 5:16"],
 ["오직 여호와의 율법을 즐거워하여 그의 율법을 주야로 묵상하는 자로다 그는 시냇가에 심은 나무가 철을 따라 열매를 맺으며","시편 1:2-3"]
 ];
-function renderVerse(){var n=new Date();var doy=Math.floor((n-new Date(n.getFullYear(),0,0))/86400000);var v=VERSES[doy%VERSES.length];document.getElementById("verseText").textContent=v[0];document.getElementById("verseRef").textContent=v[1]}
+var vOff=0;
+function todayIdx(){var n=new Date();var days=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,0,1))/86400000);return days}
+function renderVerse(){
+  var box=document.getElementById("verseText"), ref=document.getElementById("verseRef");
+  if(typeof PASSAGES!=="undefined"&&PASSAGES.length){
+    var L=PASSAGES.length, i=(((todayIdx()+vOff)*37)%L+L)%L, ps=PASSAGES[i];
+    box.innerHTML=ps.v.map(function(x){return "<p class='vline'><sup>"+x[0]+"</sup>"+esc(x[1])+"</p>"}).join("");
+    ref.textContent=ps.r;
+  } else {
+    var n=new Date();var doy=Math.floor((n-new Date(n.getFullYear(),0,0))/86400000);var v=VERSES[doy%VERSES.length];
+    box.innerHTML="<p class='vline'>"+esc(v[0])+"</p>";ref.textContent=v[1];
+  }
+}
+document.getElementById("vPrev").addEventListener("click",function(){vOff--;renderVerse()});
+document.getElementById("vNext").addEventListener("click",function(){vOff++;renderVerse()});
+document.getElementById("vToday").addEventListener("click",function(){vOff=0;renderVerse()});
 renderVerse();
 /* chat bubbles */
 var lines={
