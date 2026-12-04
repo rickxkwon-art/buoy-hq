@@ -27,10 +27,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretend
 .skinbar{display:flex;align-items:center;gap:7px;margin-bottom:9px;overflow-x:auto;padding:2px;scrollbar-width:none}
 .skinbar::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
 .sbk{font-size:10.5px;letter-spacing:1.4px;color:var(--sub);flex:none}
-.skinbtn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12px;font-weight:600;padding:8px 13px;border-radius:999px;cursor:pointer}
+.skinbtn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:10px 16px;border-radius:999px;cursor:pointer}
 .skinbtn.on{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .tabs{display:flex;gap:5px;background:var(--card);border:1px solid var(--line);padding:5px;border-radius:14px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
-.tab{flex:1;min-width:78px;border:0;background:transparent;color:var(--sub);font:inherit;font-size:12px;font-weight:700;padding:9px 6px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tab{flex:1;min-width:78px;border:0;background:transparent;color:var(--sub);font:inherit;font-size:13.5px;font-weight:700;padding:11px 6px;border-radius:10px;cursor:pointer;white-space:nowrap}
 .tab.on{background:#fff8ea;color:#2c231c;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .live{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin-bottom:10px}
 .live .top{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--sub);letter-spacing:.4px}
@@ -81,19 +81,26 @@ a.btn.alt{background:var(--accent);color:var(--accent-ink)}
 .ribbon.memo .d{color:#ffe9a8}
 .calbar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .calbar .ttl{flex:1;text-align:center;font-weight:800;font-size:16px}
-.calbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:8px 9px;border-radius:12px;cursor:pointer}
+.calbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:13px 16px;border-radius:12px;cursor:pointer}
 .calbtn[disabled]{opacity:.35;cursor:default}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal{display:grid;grid-template-columns:26px repeat(7,1fr);gap:4px}
+.cal .wk{font-size:10px}
+.cal .c.wkc{min-height:66px;justify-content:center;background:transparent;border-color:transparent;color:var(--sub);font-size:11px;font-weight:600;padding:0}
 .cal .dow{text-align:center;font-size:11px;font-weight:700;color:var(--sub);padding:4px 0}
 .cal .dow.su,.cal .c.su,.cal .c.hol{color:#ff8a8a}
 .cal .dow.sa,.cal .c.sa{color:#8fb4ff}
-.cal .c{min-height:50px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:5px 4px 4px;font-size:12.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;font-variant-numeric:tabular-nums}
+.cal .c{min-height:66px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:5px 4px 4px;font-size:12.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;font-variant-numeric:tabular-nums}
 .cal .c.empty{background:transparent;border-color:transparent}
 .cal .c.today{outline:2px solid var(--accent);background:rgba(255,217,138,.16)}
 .cal .c.memo{border-color:#d9d9e6}
 .cal .c .m{font-size:10px;line-height:1.1;font-weight:600;text-align:center;word-break:keep-all}
 .calnote{margin:10px 2px 0;font-size:12.5px;line-height:1.7;color:var(--sub)}
 .calnote b{color:var(--ink)}
+.ribbon.bday{background:linear-gradient(100deg,#8a5f1c,#b8862c 45%,#7a541a);color:#fff6ea}
+.cal .c .l{font-size:9px;color:var(--sub);font-weight:600;opacity:.85;line-height:1}
+.wkline{text-align:center;font-size:11.5px;color:var(--sub);margin:-2px 0 9px}
+.card .verse{font-size:16px;line-height:1.75;font-weight:600;color:var(--ink)}
+.card .vref{text-align:right;font-size:13px;font-weight:800;color:var(--accent);margin:6px 0 0}
 footer{margin-top:22px;text-align:center;color:var(--sub);font-size:11.5px;line-height:1.7}
 </style>
 </head>
@@ -110,6 +117,7 @@ footer{margin-top:22px;text-align:center;color:var(--sub);font-size:11.5px;line-
 
   <div class="ribbon" aria-label="크리스마스 카운트다운"><span aria-hidden="true">🎄</span><b>메리 크리스마스</b><span class="line"></span><span class="d" id="xmas">D-?</span><span aria-hidden="true">🎁</span></div>
   <div class="ribbon memo" aria-label="할머니 기일 카운트다운"><span aria-hidden="true">🕯️</span><b>할머니 기일 · 12월 26일</b><span class="line"></span><span class="d" id="memo">D-?</span></div>
+  <div class="ribbon bday" aria-label="굴비 회장님 생일 카운트다운"><span aria-hidden="true">🎂</span><b>굴비 회장님 생일 · 5월 7일</b><span class="line"></span><span class="d" id="bday">D-?</span></div>
 
   <nav class="skinbar" aria-label="배경 스킨">
     <span class="sbk">SKIN</span>
@@ -123,6 +131,7 @@ footer{margin-top:22px;text-align:center;color:var(--sub);font-size:11.5px;line-
     <button class="tab" data-tab="team">🧑‍💼 팀 현황</button>
     <button class="tab" data-tab="tray">📋 작업함</button>
     <button class="tab" data-tab="cal">📅 달력</button>
+    <button class="tab" data-tab="verse">📖 말씀</button>
     <button class="tab" data-tab="hq">🏢 본부 연결</button>
   </nav>
 
@@ -174,9 +183,17 @@ footer{margin-top:22px;text-align:center;color:var(--sub);font-size:11.5px;line-
 
     <section class="pane" id="pane-cal">
       <div class="calbar"><button class="calbtn" id="calPrevY" aria-label="이전 해">«</button><button class="calbtn" id="calPrev" aria-label="이전 달">◀</button><div class="ttl" id="calTitle">—</div><button class="calbtn" id="calNext" aria-label="다음 달">▶</button><button class="calbtn" id="calNextY" aria-label="다음 해">»</button><button class="calbtn" id="calToday">오늘</button></div>
+      <div class="wkline" id="calWeeks"></div>
       <div class="cal" id="calGrid"></div>
       <div class="calnote" id="calNote"></div>
-      <p class="hint">« » 는 한 해씩, ◀ ▶ 는 한 달씩 넘겨요. 빨간 날은 공휴일·쉬는 날이에요. 설날·추석·부처님오신날은 음력으로 계산해요.</p>
+      <p class="hint">« » 는 한 해씩, ◀ ▶ 는 한 달씩 넘겨요. 빨간 날은 공휴일·쉬는 날이에요. 설날·추석은 음력으로 계산해요. 날짜 아래 작은 글씨는 음력이고, 맨 왼쪽 숫자는 몇 주차인지예요.</p>
+    </section>
+
+    <section class="pane" id="pane-verse">
+      <div class="card"><h3>📖 오늘의 말씀</h3>
+        <p class="verse" id="verseText"></p>
+        <p class="vref" id="verseRef"></p>
+        <p style="font-size:11.5px;color:var(--sub);margin-top:12px">좋은 성경 구절을 매일 하나씩 올려 두어요. 자정이 지나면 다음 말씀으로 바뀝니다.</p></div>
     </section>
 
     <section class="pane" id="pane-hq">
@@ -224,7 +241,7 @@ function p2(n){return (n<10?"0":"")+n}
 function tick(){
   var n=new Date();
   document.getElementById("clockTime").textContent=p2(n.getHours())+":"+p2(n.getMinutes())+":"+p2(n.getSeconds());
-  document.getElementById("clockDay").textContent=(n.getMonth()+1)+"월 "+n.getDate()+"일 "+DAYS[n.getDay()]+"요일";
+  document.getElementById("clockDay").textContent=(n.getMonth()+1)+"월 "+n.getDate()+"일 "+DAYS[n.getDay()]+"요일 · "+weekNo(n)+"주차";
   var y=n.getFullYear(), x=new Date(y,11,25); var t0=new Date(y,n.getMonth(),n.getDate());
   if(t0>x) x=new Date(y+1,11,25);
   var d=Math.round((x-t0)/86400000);
@@ -232,6 +249,9 @@ function tick(){
   var mt=new Date(y,11,26); if(t0>mt) mt=new Date(y+1,11,26);
   var md=Math.round((mt-t0)/86400000);
   document.getElementById("memo").textContent=md===0?"오늘이에요":"D-"+md;
+  var bt=new Date(y,4,7); if(t0>bt) bt=new Date(y+1,4,7);
+  var bd2=Math.round((bt-t0)/86400000);
+  document.getElementById("bday").textContent=bd2===0?"오늘이에요! 🎉":"D-"+bd2;
   var m=n.getMinutes(), s=n.getSeconds(); var marks=[8,23,38,53], next=null;
   for(var i=0;i<marks.length;i++){if(marks[i]*60>m*60+s){next=marks[i]*60-(m*60+s);break}}
   if(next===null){next=(60+marks[0])*60-(m*60+s)}
@@ -240,8 +260,8 @@ function tick(){
 tick(); setInterval(tick,1000);
 /* calendar (영구 달력: 어느 해든 넘겨 볼 수 있어요) */
 var HOLFIX={
-"2026-01-01":"새해첫날","2026-02-16":"설날 연휴","2026-02-17":"설날","2026-02-18":"설날 연휴","2026-03-01":"삼일절","2026-03-02":"대체공휴일","2026-05-01":"노동절","2026-05-05":"어린이날","2026-05-24":"부처님오신날","2026-05-25":"대체공휴일","2026-06-03":"지방선거일","2026-06-06":"현충일","2026-07-17":"제헌절","2026-08-15":"광복절","2026-08-17":"대체공휴일","2026-09-24":"추석 연휴","2026-09-25":"추석","2026-09-26":"추석 연휴","2026-10-03":"개천절","2026-10-05":"대체공휴일","2026-10-09":"한글날","2026-12-25":"크리스마스",
-"2027-01-01":"새해첫날","2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴","2027-02-09":"대체공휴일","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"대체공휴일","2027-08-15":"광복절","2027-08-16":"대체공휴일","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"대체공휴일","2027-10-09":"한글날","2027-10-11":"대체공휴일","2027-12-25":"크리스마스","2027-12-27":"대체공휴일"};
+"2026-01-01":"새해첫날","2026-02-16":"설날 연휴","2026-02-17":"설날","2026-02-18":"설날 연휴","2026-03-01":"삼일절","2026-03-02":"대체공휴일","2026-05-01":"노동절","2026-05-05":"어린이날","2026-06-03":"지방선거일","2026-06-06":"현충일","2026-07-17":"제헌절","2026-08-15":"광복절","2026-08-17":"대체공휴일","2026-09-24":"추석 연휴","2026-09-25":"추석","2026-09-26":"추석 연휴","2026-10-03":"개천절","2026-10-05":"대체공휴일","2026-10-09":"한글날","2026-12-25":"크리스마스",
+"2027-01-01":"새해첫날","2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴","2027-02-09":"대체공휴일","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"대체공휴일","2027-05-05":"어린이날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"대체공휴일","2027-08-15":"광복절","2027-08-16":"대체공휴일","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"대체공휴일","2027-10-09":"한글날","2027-10-11":"대체공휴일","2027-12-25":"크리스마스","2027-12-27":"대체공휴일"};
 var holCache={};
 function ymd(y,m,d){return y+"-"+p2(m+1)+"-"+p2(d)}
 function lunarFind(y){
@@ -271,7 +291,6 @@ function holidaysOf(y){
   if(L.seol){var s0=L.seol; lunarSet.push([new Date(y,s0.getMonth(),s0.getDate()-1),"설날 연휴"],[s0,"설날"],[new Date(y,s0.getMonth(),s0.getDate()+1),"설날 연휴"]); }
   if(L.chuseok){var c0=L.chuseok; lunarSet.push([new Date(y,c0.getMonth(),c0.getDate()-1),"추석 연휴"],[c0,"추석"],[new Date(y,c0.getMonth(),c0.getDate()+1),"추석 연휴"]); }
   lunarSet.forEach(function(x){add(x[0],x[1])});
-  if(L.buddha) add(L.buddha,"부처님오신날");
   // 대체공휴일: 겹치거나 토·일이면 다음 평일(빈 날)
   function nextFree(dt){var n=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1); while(n.getDay()===0||n.getDay()===6||H[ymd(n.getFullYear(),n.getMonth(),n.getDate())]){n=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)} return n}
   // 설날·추석 3일 중 일요일이 끼면 하나 더
@@ -279,7 +298,6 @@ function holidaysOf(y){
     if(days.some(function(d){return d.getDay()===0})) add(nextFree(days[2]),"대체공휴일"); });
   var singles=[[2,1],[4,5],[7,15],[9,3],[9,9],[11,25],[6,17],[4,1]];
   singles.forEach(function(z){var d=new Date(y,z[0],z[1]), w=d.getDay(); if(w===0||w===6) add(nextFree(d),"대체공휴일")});
-  if(L.buddha){var w2=L.buddha.getDay(); if(w2===0||w2===6) add(nextFree(L.buddha),"대체공휴일")}
   [[2,1,"삼일절"],[4,5,"어린이날"],[7,15,"광복절"],[9,3,"개천절"],[9,9,"한글날"],[11,25,"크리스마스"]].forEach(function(z){addD(z[0],z[1],z[2])});
   Object.keys(HOLFIX).forEach(function(k){if(k.slice(0,4)===String(y)) H[k]=HOLFIX[k]});
   if(y===2026||y===2027){Object.keys(H).forEach(function(k){if(!HOLFIX[k]) delete H[k]})}
@@ -289,19 +307,28 @@ var calY=new Date().getFullYear(), calM=new Date().getMonth();
 function renderCal(){
   var now=new Date(), ty=now.getFullYear(), tm=now.getMonth(), td=now.getDate(), H=holidaysOf(calY);
   document.getElementById("calTitle").textContent=calY+"년 "+(calM+1)+"월";
-  var h="", names=["일","월","화","수","목","금","토"];
+  var h="<div class='dow wk'>주</div>", names=["일","월","화","수","목","금","토"];
   names.forEach(function(n,i){h+="<div class='dow"+(i===0?" su":i===6?" sa":"")+"'>"+n+"</div>"});
-  var first=new Date(calY,calM,1).getDay(), last=new Date(calY,calM+1,0).getDate(), notes=[];
-  for(var i=0;i<first;i++) h+="<div class='c empty'></div>";
+  var first=new Date(calY,calM,1).getDay(), last=new Date(calY,calM+1,0).getDate(), notes=[], cells=[];
+  for(var i=0;i<first;i++) cells.push("");
   for(var d=1;d<=last;d++){
-    var k=ymd(calY,calM,d), w=new Date(calY,calM,d).getDay(), hol=H[k], mm=(calM===11&&d===26)?"🕯️ 할머니 기일":"";
+    var k=ymd(calY,calM,d), w=new Date(calY,calM,d).getDay(), hol=H[k], mm=(calM===11&&d===26)?"🕯️ 할머니 기일":(calM===4&&d===7)?"🎂 회장님 생일":"";
     var cls="c"+(w===0?" su":w===6?" sa":"")+(hol?" hol":"")+(mm?" memo":"")+((calY===ty&&calM===tm&&d===td)?" today":"");
-    h+="<div class='"+cls+"'><span>"+d+"</span>"+(hol?"<span class='m'>"+esc(hol)+"</span>":"")+(mm?"<span class='m'>"+esc(mm)+"</span>":"")+"</div>";
+    var ll=lunarLabel(calY,calM,d);
+    cells.push("<div class='"+cls+"'><span>"+d+"</span>"+(ll?"<span class='l'>음 "+ll+"</span>":"")+(hol?"<span class='m'>"+esc(hol)+"</span>":"")+(mm?"<span class='m'>"+esc(mm)+"</span>":"")+"</div>");
     if(hol) notes.push("<b>"+(calM+1)+"/"+d+"</b> "+esc(hol));
     if(mm) notes.push("<b>"+(calM+1)+"/"+d+"</b> "+esc(mm));
   }
+  while(cells.length%7) cells.push("");
+  for(var r=0;r<cells.length/7;r++){
+    var dayNum=Math.max(1,r*7-first+1); if(dayNum>last) dayNum=last;
+    h+="<div class='c wkc'>"+weekNo(new Date(calY,calM,dayNum))+"</div>";
+    for(var c=0;c<7;c++){var cell=cells[r*7+c]; h+=cell||"<div class='c empty'></div>"}
+  }
   document.getElementById("calGrid").innerHTML=h;
   document.getElementById("calNote").innerHTML=notes.length?notes.join("<br>"):"이 달은 쉬는 날이 없어요.";
+  var w1=weekNo(new Date(calY,calM,1)), w2=weekNo(new Date(calY,calM+1,0));
+  document.getElementById("calWeeks").textContent="이 달은 "+w1+"주차 ~ "+w2+"주차 · 오늘은 "+weekNo(new Date())+"주차 (1월 1일이 든 주가 1주차)";
 }
 function calMove(dm){calM+=dm; while(calM<0){calM+=12;calY--} while(calM>11){calM-=12;calY++} renderCal()}
 document.getElementById("calPrev").addEventListener("click",function(){calMove(-1)});
@@ -310,6 +337,48 @@ document.getElementById("calPrevY").addEventListener("click",function(){calMove(
 document.getElementById("calNextY").addEventListener("click",function(){calMove(12)});
 document.getElementById("calToday").addEventListener("click",function(){var n=new Date();calY=n.getFullYear();calM=n.getMonth();renderCal()});
 renderCal();
+/* week number (ISO) */
+function weekNo(d){var j1=new Date(d.getFullYear(),0,1);var doy=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-j1)/86400000);return Math.floor((doy+j1.getDay())/7)+1}
+/* lunar date label */
+var lunarFmt=null; try{lunarFmt=new Intl.DateTimeFormat("en-u-ca-dangi",{month:"numeric",day:"numeric"})}catch(e){}
+function lunarLabel(y,m,d){ if(!lunarFmt) return ""; var dt=new Date(y,m,d,12), pp=lunarFmt.formatToParts(dt), mo="",da=""; pp.forEach(function(x){if(x.type==="month")mo=x.value; if(x.type==="day")da=x.value}); return mo+"."+da }
+/* verse board */
+var VERSES=[
+["하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 그를 믿는 자마다 멸망하지 않고 영생을 얻게 하려 하심이라","요한복음 3:16"],
+["여호와는 나의 목자시니 내게 부족함이 없으리로다","시편 23:1"],
+["너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라","잠언 3:5"],
+["내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라","빌립보서 4:13"],
+["하나님을 사랑하는 자 곧 그의 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라","로마서 8:28"],
+["두려워하지 말라 내가 너와 함께 함이라 놀라지 말라 나는 네 하나님이 됨이라","이사야 41:10"],
+["하나님은 우리의 피난처시요 힘이시니 환난 중에 만날 큰 도움이시라","시편 46:1"],
+["수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라","마태복음 11:28"],
+["강하고 담대하라 두려워하지 말라 놀라지 말라 네가 어디로 가든지 네 하나님 여호와가 너와 함께 하느니라","여호수아 1:9"],
+["주의 말씀은 내 발에 등이요 내 길에 빛이니이다","시편 119:105"],
+["마음의 즐거움은 양약이라도 심령의 근심은 뼈를 마르게 하느니라","잠언 17:22"],
+["범사에 기한이 있고 천하의 모든 목적이 이룰 때가 있나니","전도서 3:1"],
+["오직 공의를 행하며 인자를 사랑하며 겸손하게 네 하나님과 함께 행하는 것이 아니냐","미가 6:8"],
+["항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라 이것이 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라","데살로니가전서 5:16-18"],
+["이 날은 여호와께서 정하신 날이니 우리가 이 날에 즐거워하고 기뻐하리로다","시편 118:24"],
+["내가 산을 향하여 눈을 들리라 나의 도움이 어디서 올꼬 나의 도움은 천지를 지으신 여호와에게서로다","시편 121:1-2"],
+["오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리가 날개 치며 올라감 같을 것이요","이사야 40:31"],
+["내가 너희를 향한 생각을 아나니 평안이요 재앙이 아니니라 너희에게 미래와 희망을 주는 것이니라","예레미야 29:11"],
+["너의 길을 여호와께 맡기라 그를 의지하면 그가 이루시고","시편 37:5"],
+["그러므로 내일 일을 위하여 염려하지 말라 내일 일은 내일 염려할 것이요 한 날의 괴로움은 그 날로 족하니라","마태복음 6:34"],
+["오직 성령의 열매는 사랑, 희락, 화평, 오래 참음, 자비, 양선, 충성, 온유, 절제니","갈라디아서 5:22-23"],
+["소망 중에 즐거워하며 환난 중에 참으며 기도에 항상 힘쓰며","로마서 12:12"],
+["여호와는 나의 빛이요 나의 구원이시니 내가 누구를 두려워하리요","시편 27:1"],
+["아무 것도 염려하지 말고 다만 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라","빌립보서 4:6-7"],
+["너의 행사를 여호와께 맡기라 그리하면 네가 경영하는 것이 이루어지리라","잠언 16:3"],
+["형제가 연합하여 동거함이 어찌 그리 선하고 아름다운가","시편 133:1"],
+["두 사람이 한 사람보다 나음은 그들이 수고함으로 좋은 상을 얻을 것임이라 그들이 넘어지면 하나가 그의 동무를 일으키려니와","전도서 4:9-10"],
+["무슨 일을 하든지 마음을 다하여 주께 하듯 하고 사람에게 하듯 하지 말라","골로새서 3:23"],
+["우리에게 우리 날 계수함을 가르치사 지혜의 마음을 얻게 하소서","시편 90:12"],
+["사람은 외모를 보거니와 나 여호와는 중심을 보느니라","사무엘상 16:7"],
+["이같이 너희 빛이 사람 앞에 비치게 하여 그들로 너희 착한 행실을 보고 하늘에 계신 너희 아버지께 영광을 돌리게 하라","마태복음 5:16"],
+["오직 여호와의 율법을 즐거워하여 그의 율법을 주야로 묵상하는 자로다 그는 시냇가에 심은 나무가 철을 따라 열매를 맺으며","시편 1:2-3"]
+];
+function renderVerse(){var n=new Date();var doy=Math.floor((n-new Date(n.getFullYear(),0,0))/86400000);var v=VERSES[doy%VERSES.length];document.getElementById("verseText").textContent=v[0];document.getElementById("verseRef").textContent=v[1]}
+renderVerse();
 /* chat bubbles */
 var lines={
 cally:["보드 확인 중이에요 📋","새 일이 오면 바로 알려 드릴게요","오늘도 차분하게 챙길게요","15분마다 빠짐없이 살펴보고 있어요 👀","놓친 일이 없도록 한 번 더 확인할게요 🔍","굴비 회장님, 필요한 건 말씀만 하세요 🛟","정리정돈은 제 담당이에요 🗂️","애플, 쿠키, 오늘도 손발 맞춰 봐요 🤝","급하지 않게, 틀리지 않게 갑니다","따뜻한 차 한 잔 하며 일해요 ☕"],
