@@ -77,6 +77,23 @@ body[data-skin="pastel"] .tag{color:#3b8a5e}
 .arrow{color:var(--sub)}
 a.btn{display:inline-block;margin-top:10px;background:var(--btn);color:#fff;text-decoration:none;padding:10px 15px;border-radius:12px;font-weight:700;font-size:14px}
 a.btn.alt{background:var(--accent);color:var(--accent-ink)}
+.ribbon.memo{background:linear-gradient(100deg,#2b333c,#46535f 45%,#262e36);color:#eef0f2}
+.ribbon.memo .d{color:#ffe9a8}
+.calbar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.calbar .ttl{flex:1;text-align:center;font-weight:800;font-size:16px}
+.calbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:8px 9px;border-radius:12px;cursor:pointer}
+.calbtn[disabled]{opacity:.35;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .dow{text-align:center;font-size:11px;font-weight:700;color:var(--sub);padding:4px 0}
+.cal .dow.su,.cal .c.su,.cal .c.hol{color:#ff8a8a}
+.cal .dow.sa,.cal .c.sa{color:#8fb4ff}
+.cal .c{min-height:50px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:5px 4px 4px;font-size:12.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;font-variant-numeric:tabular-nums}
+.cal .c.empty{background:transparent;border-color:transparent}
+.cal .c.today{outline:2px solid var(--accent);background:rgba(255,217,138,.16)}
+.cal .c.memo{border-color:#d9d9e6}
+.cal .c .m{font-size:10px;line-height:1.1;font-weight:600;text-align:center;word-break:keep-all}
+.calnote{margin:10px 2px 0;font-size:12.5px;line-height:1.7;color:var(--sub)}
+.calnote b{color:var(--ink)}
 footer{margin-top:22px;text-align:center;color:var(--sub);font-size:11.5px;line-height:1.7}
 </style>
 </head>
@@ -92,6 +109,7 @@ footer{margin-top:22px;text-align:center;color:var(--sub);font-size:11.5px;line-
   </header>
 
   <div class="ribbon" aria-label="크리스마스 카운트다운"><span aria-hidden="true">🎄</span><b>메리 크리스마스</b><span class="line"></span><span class="d" id="xmas">D-?</span><span aria-hidden="true">🎁</span></div>
+  <div class="ribbon memo" aria-label="할머니 기일 카운트다운"><span aria-hidden="true">🕯️</span><b>할머니 기일 · 12월 26일</b><span class="line"></span><span class="d" id="memo">D-?</span></div>
 
   <nav class="skinbar" aria-label="배경 스킨">
     <span class="sbk">SKIN</span>
@@ -104,6 +122,7 @@ footer{margin-top:22px;text-align:center;color:var(--sub);font-size:11.5px;line-
     <button class="tab on" data-tab="map">🗺️ 오피스</button>
     <button class="tab" data-tab="team">🧑‍💼 팀 현황</button>
     <button class="tab" data-tab="tray">📋 작업함</button>
+    <button class="tab" data-tab="cal">📅 달력</button>
     <button class="tab" data-tab="hq">🏢 본부 연결</button>
   </nav>
 
@@ -151,6 +170,13 @@ footer{margin-top:22px;text-align:center;color:var(--sub);font-size:11.5px;line-
         <div class="steps"><span class="step">대기</span><span class="arrow">→</span><span class="step">진행중</span><span class="arrow">→</span><span class="step">완료</span><span class="arrow">/</span><span class="step">보류</span></div>
         <ul><li>담당: 보리 · 키링 · 부이 · 공통</li><li>작업 · 기한 · 결과 · 메모를 함께 적어요</li><li>돈 · 발송 · 삭제가 필요한 일은 회장님께 먼저 물어요</li></ul>
         <a class="btn" href="https://app.notion.com/p/AI-426b21771aca8100959cf91cd63f5ae9" target="_blank" rel="noopener">노션 협업 작업대 열기</a></div>
+    </section>
+
+    <section class="pane" id="pane-cal">
+      <div class="calbar"><button class="calbtn" id="calPrevY" aria-label="이전 해">«</button><button class="calbtn" id="calPrev" aria-label="이전 달">◀</button><div class="ttl" id="calTitle">—</div><button class="calbtn" id="calNext" aria-label="다음 달">▶</button><button class="calbtn" id="calNextY" aria-label="다음 해">»</button><button class="calbtn" id="calToday">오늘</button></div>
+      <div class="cal" id="calGrid"></div>
+      <div class="calnote" id="calNote"></div>
+      <p class="hint">« » 는 한 해씩, ◀ ▶ 는 한 달씩 넘겨요. 빨간 날은 공휴일·쉬는 날이에요. 설날·추석·부처님오신날은 음력으로 계산해요.</p>
     </section>
 
     <section class="pane" id="pane-hq">
@@ -203,21 +229,107 @@ function tick(){
   if(t0>x) x=new Date(y+1,11,25);
   var d=Math.round((x-t0)/86400000);
   document.getElementById("xmas").textContent=d===0?"오늘이에요!":"D-"+d;
+  var mt=new Date(y,11,26); if(t0>mt) mt=new Date(y+1,11,26);
+  var md=Math.round((mt-t0)/86400000);
+  document.getElementById("memo").textContent=md===0?"오늘이에요":"D-"+md;
   var m=n.getMinutes(), s=n.getSeconds(); var marks=[8,23,38,53], next=null;
   for(var i=0;i<marks.length;i++){if(marks[i]*60>m*60+s){next=marks[i]*60-(m*60+s);break}}
   if(next===null){next=(60+marks[0])*60-(m*60+s)}
   document.getElementById("cd").textContent="약 "+p2(Math.floor(next/60))+":"+p2(next%60);
 }
 tick(); setInterval(tick,1000);
+/* calendar (영구 달력: 어느 해든 넘겨 볼 수 있어요) */
+var HOLFIX={
+"2026-01-01":"새해첫날","2026-02-16":"설날 연휴","2026-02-17":"설날","2026-02-18":"설날 연휴","2026-03-01":"삼일절","2026-03-02":"대체공휴일","2026-05-01":"노동절","2026-05-05":"어린이날","2026-05-24":"부처님오신날","2026-05-25":"대체공휴일","2026-06-03":"지방선거일","2026-06-06":"현충일","2026-07-17":"제헌절","2026-08-15":"광복절","2026-08-17":"대체공휴일","2026-09-24":"추석 연휴","2026-09-25":"추석","2026-09-26":"추석 연휴","2026-10-03":"개천절","2026-10-05":"대체공휴일","2026-10-09":"한글날","2026-12-25":"크리스마스",
+"2027-01-01":"새해첫날","2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴","2027-02-09":"대체공휴일","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"대체공휴일","2027-08-15":"광복절","2027-08-16":"대체공휴일","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"대체공휴일","2027-10-09":"한글날","2027-10-11":"대체공휴일","2027-12-25":"크리스마스","2027-12-27":"대체공휴일"};
+var holCache={};
+function ymd(y,m,d){return y+"-"+p2(m+1)+"-"+p2(d)}
+function lunarFind(y){
+  var out={}, fmt=null;
+  try{fmt=new Intl.DateTimeFormat("en-u-ca-dangi",{month:"numeric",day:"numeric"})}catch(e){}
+  if(!fmt){try{fmt=new Intl.DateTimeFormat("en-u-ca-chinese",{month:"numeric",day:"numeric"})}catch(e2){return out}}
+  for(var i=0;i<366;i++){
+    var dt=new Date(y,0,1+i,12); if(dt.getFullYear()!==y) break;
+    var parts=fmt.formatToParts(dt), mo="", da="";
+    parts.forEach(function(p){if(p.type==="month")mo=p.value; if(p.type==="day")da=p.value});
+    if(da==="1"&&mo==="1") out.seol=dt;
+    else if(da==="15"&&mo==="8") out.chuseok=dt;
+    else if(da==="8"&&mo==="4") out.buddha=dt;
+  }
+  return out;
+}
+function holidaysOf(y){
+  if(holCache[y]) return holCache[y];
+  var H={};
+  function add(dt,name){H[ymd(dt.getFullYear(),dt.getMonth(),dt.getDate())]=name}
+  function addD(m,d,name){H[ymd(y,m,d)]=name}
+  addD(0,1,"새해첫날"); addD(4,1,"노동절"); addD(5,6,"현충일"); addD(6,17,"제헌절");
+  var subs=[[2,1,"삼일절"],[4,5,"어린이날"],[7,15,"광복절"],[9,3,"개천절"],[9,9,"한글날"],[11,25,"크리스마스"],[6,17,"제헌절"],[4,1,"노동절"]];
+  var L=lunarFind(y);
+  var multi=[]; // [startDate,[dates]]
+  var lunarSet=[];
+  if(L.seol){var s0=L.seol; lunarSet.push([new Date(y,s0.getMonth(),s0.getDate()-1),"설날 연휴"],[s0,"설날"],[new Date(y,s0.getMonth(),s0.getDate()+1),"설날 연휴"]); }
+  if(L.chuseok){var c0=L.chuseok; lunarSet.push([new Date(y,c0.getMonth(),c0.getDate()-1),"추석 연휴"],[c0,"추석"],[new Date(y,c0.getMonth(),c0.getDate()+1),"추석 연휴"]); }
+  lunarSet.forEach(function(x){add(x[0],x[1])});
+  if(L.buddha) add(L.buddha,"부처님오신날");
+  // 대체공휴일: 겹치거나 토·일이면 다음 평일(빈 날)
+  function nextFree(dt){var n=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1); while(n.getDay()===0||n.getDay()===6||H[ymd(n.getFullYear(),n.getMonth(),n.getDate())]){n=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)} return n}
+  // 설날·추석 3일 중 일요일이 끼면 하나 더
+  [["설날",L.seol],["추석",L.chuseok]].forEach(function(z){ if(!z[1]) return; var b=z[1], days=[-1,0,1].map(function(k){return new Date(y,b.getMonth(),b.getDate()+k)});
+    if(days.some(function(d){return d.getDay()===0})) add(nextFree(days[2]),"대체공휴일"); });
+  var singles=[[2,1],[4,5],[7,15],[9,3],[9,9],[11,25],[6,17],[4,1]];
+  singles.forEach(function(z){var d=new Date(y,z[0],z[1]), w=d.getDay(); if(w===0||w===6) add(nextFree(d),"대체공휴일")});
+  if(L.buddha){var w2=L.buddha.getDay(); if(w2===0||w2===6) add(nextFree(L.buddha),"대체공휴일")}
+  [[2,1,"삼일절"],[4,5,"어린이날"],[7,15,"광복절"],[9,3,"개천절"],[9,9,"한글날"],[11,25,"크리스마스"]].forEach(function(z){addD(z[0],z[1],z[2])});
+  Object.keys(HOLFIX).forEach(function(k){if(k.slice(0,4)===String(y)) H[k]=HOLFIX[k]});
+  if(y===2026||y===2027){Object.keys(H).forEach(function(k){if(!HOLFIX[k]) delete H[k]})}
+  holCache[y]=H; return H;
+}
+var calY=new Date().getFullYear(), calM=new Date().getMonth();
+function renderCal(){
+  var now=new Date(), ty=now.getFullYear(), tm=now.getMonth(), td=now.getDate(), H=holidaysOf(calY);
+  document.getElementById("calTitle").textContent=calY+"년 "+(calM+1)+"월";
+  var h="", names=["일","월","화","수","목","금","토"];
+  names.forEach(function(n,i){h+="<div class='dow"+(i===0?" su":i===6?" sa":"")+"'>"+n+"</div>"});
+  var first=new Date(calY,calM,1).getDay(), last=new Date(calY,calM+1,0).getDate(), notes=[];
+  for(var i=0;i<first;i++) h+="<div class='c empty'></div>";
+  for(var d=1;d<=last;d++){
+    var k=ymd(calY,calM,d), w=new Date(calY,calM,d).getDay(), hol=H[k], mm=(calM===11&&d===26)?"🕯️ 할머니 기일":"";
+    var cls="c"+(w===0?" su":w===6?" sa":"")+(hol?" hol":"")+(mm?" memo":"")+((calY===ty&&calM===tm&&d===td)?" today":"");
+    h+="<div class='"+cls+"'><span>"+d+"</span>"+(hol?"<span class='m'>"+esc(hol)+"</span>":"")+(mm?"<span class='m'>"+esc(mm)+"</span>":"")+"</div>";
+    if(hol) notes.push("<b>"+(calM+1)+"/"+d+"</b> "+esc(hol));
+    if(mm) notes.push("<b>"+(calM+1)+"/"+d+"</b> "+esc(mm));
+  }
+  document.getElementById("calGrid").innerHTML=h;
+  document.getElementById("calNote").innerHTML=notes.length?notes.join("<br>"):"이 달은 쉬는 날이 없어요.";
+}
+function calMove(dm){calM+=dm; while(calM<0){calM+=12;calY--} while(calM>11){calM-=12;calY++} renderCal()}
+document.getElementById("calPrev").addEventListener("click",function(){calMove(-1)});
+document.getElementById("calNext").addEventListener("click",function(){calMove(1)});
+document.getElementById("calPrevY").addEventListener("click",function(){calMove(-12)});
+document.getElementById("calNextY").addEventListener("click",function(){calMove(12)});
+document.getElementById("calToday").addEventListener("click",function(){var n=new Date();calY=n.getFullYear();calM=n.getMonth();renderCal()});
+renderCal();
 /* chat bubbles */
-var lines={cally:["보드 확인 중이에요 📋","새 일이 오면 바로 알려 드릴게요","오늘도 차분하게 챙길게요"],apple:["스트레칭 한 번 하고 올게요 🍎","일이 오면 바로 시작할게요"],cookie:["유자차에 쿠키 어때요? 🍪","간식 타임은 언제나 환영이에요"]};
+var lines={
+cally:["보드 확인 중이에요 📋","새 일이 오면 바로 알려 드릴게요","오늘도 차분하게 챙길게요","15분마다 빠짐없이 살펴보고 있어요 👀","놓친 일이 없도록 한 번 더 확인할게요 🔍","굴비 회장님, 필요한 건 말씀만 하세요 🛟","정리정돈은 제 담당이에요 🗂️","애플, 쿠키, 오늘도 손발 맞춰 봐요 🤝","급하지 않게, 틀리지 않게 갑니다","따뜻한 차 한 잔 하며 일해요 ☕"],
+apple:["스트레칭 한 번 하고 올게요 🍎","일이 오면 바로 시작할게요","아삭아삭 집중 모드예요 🍏","오늘 컨디션 상큼해요 ✨","메모장에 줄 긋는 맛이 있어요 📝","쿠키야, 간식 나눠 먹을래? 🍪","실장님, 맡길 일 있으면 불러 주세요 🙋","하나씩 차근차근, 사과 깎듯이요","창밖에 눈 오면 좋겠어요 ❄️","회장님께 좋은 소식 드리고 싶어요 🎁"],
+cookie:["유자차에 쿠키 어때요? 🍪","간식 타임은 언제나 환영이에요","바삭하게 끝내 놓을게요 ✨","초코칩만큼 알차게 일해요 🍫","트리 불빛이 예쁘네요 🎄","애플, 사과잼 쿠키 굽자 🍎","따끈할 때 먹어야 제맛이에요","일은 부드럽게, 마감은 단단하게!","실장님 옆자리는 든든해요 🛟","오늘도 한 판 구워 볼까요? 🔥"]};
+var queues={};
+function nextLine(id){
+  var q=queues[id];
+  if(!q||!q.length){q=lines[id].slice();for(var i=q.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=q[i];q[i]=q[j];q[j]=t}
+    if(queues[id+"_last"]&&q[q.length-1]===queues[id+"_last"]){q.unshift(q.pop())}
+    queues[id]=q}
+  var line=q.pop(); queues[id+"_last"]=line; return line;
+}
 var chat=true, order=["cally","apple","cookie"], oi=0, last=null;
 function say(){
   if(!chat) return;
   var id=order[oi%order.length]; oi++;
   if(last) last.classList.remove("on");
-  var el=document.getElementById("bb-"+id), arr=lines[id];
-  el.textContent=arr[Math.floor(Math.random()*arr.length)];
+  var el=document.getElementById("bb-"+id);
+  el.textContent=nextLine(id);
   el.classList.add("on"); last=el;
   setTimeout(function(){el.classList.remove("on")},3600);
 }
